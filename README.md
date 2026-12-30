@@ -1,59 +1,81 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Full-Stack E-Commerce Platform
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+![Laravel](https://img.shields.io/badge/Laravel-12-FF2D20?logo=laravel&logoColor=white)
+![PHP](https://img.shields.io/badge/PHP-8.2+-777BB4?logo=php&logoColor=white)
+![React](https://img.shields.io/badge/React-18-61DAFB?logo=react&logoColor=black)
+![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?logo=typescript&logoColor=white)
+![Inertia.js](https://img.shields.io/badge/Inertia.js-2-9553E9)
+![Docker](https://img.shields.io/badge/Docker-MySQL_8-2496ED?logo=docker&logoColor=white)
 
-## About Laravel
+Full-stack e-commerce web application built with **Laravel 12**, **Inertia.js 2**, **React 18**, and **TypeScript** — featuring an admin dashboard with reusable data tables, catalog/category management, authentication (Breeze + Sanctum), and automated backend & frontend test suites.
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+---
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## Architecture
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+```mermaid
+flowchart LR
+    UI["React + TypeScript UI<br/>(Radix / Tailwind / TanStack Table)"]
+    Inertia["Inertia.js v2 Bridge"]
+    Laravel["Laravel 12 Controllers<br/>& Sanctum / Breeze Auth"]
+    ORM["Eloquent ORM"]
+    DB[("MySQL 8 / SQLite (tests)")]
 
-## Learning Laravel
+    UI --> Inertia
+    Inertia --> Laravel
+    Laravel --> ORM
+    ORM --> DB
+```
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
+### Engineering Highlights
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+- **Automated Backend Testing:** Feature & unit tests with **PHPUnit** (SQLite in-memory), including authentication, profile, and admin catalog pagination tests.
+- **Reusable UI Architecture:** Refactored admin data tables, sortable headers, action cells, and formatters documented in [`docs/REFACTORING_SUMMARY.md`](docs/REFACTORING_SUMMARY.md).
+- **Automated CI:** GitHub Actions runs both the **PHPUnit test suite** and the **Vite production build** on every push and pull request.
+- **Additional Docs:** [`docs/TESTING.md`](docs/TESTING.md) · [`docs/REFACTORING_SUMMARY.md`](docs/REFACTORING_SUMMARY.md)
 
-## Laravel Sponsors
+---
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+## Getting Started
 
-### Premium Partners
+### 1. Configure environment & database
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+```bash
+cp .env.example .env
+docker compose up -d
+```
 
-## Contributing
+### 2. Install dependencies & migrate
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+```bash
+composer install
+npm ci
+php artisan key:generate
+php artisan migrate
+```
 
-## Code of Conduct
+### 3. Run development servers
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+```bash
+php artisan serve
+npm run dev
+```
 
-## Security Vulnerabilities
+### 4. Tests & Build
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+```bash
+# Backend (PHPUnit)
+php artisan test
 
-## License
+# Frontend production build (Vite)
+npx vite build
+```
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+---
+
+## Author
+
+**Bayron Rosero** — Backend Engineer (Python & TypeScript)
+- Portfolio: [bayronrc.vercel.app](https://bayronrc.vercel.app)
+- LinkedIn: [linkedin.com/in/bayron](https://www.linkedin.com/in/bayron/)
+- GitHub: [@bayronrc](https://github.com/bayronrc)

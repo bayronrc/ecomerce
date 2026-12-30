@@ -4,10 +4,10 @@ services:
     container_name: ecomerce
     restart: unless-stopped
     environment:
-      - MYSQL_ROOT_PASSWORD=ryshen1942
-      - MYSQL_DATABASE=ecomerce_db
-      - MYSQL_USER=ryshen
-      - MYSQL_PASSWORD=ryshen1942
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-root_secret}
+      MYSQL_DATABASE: ${DB_DATABASE:-ecomerce_db}
+      MYSQL_USER: ${DB_USERNAME:-ecomerce}
+      MYSQL_PASSWORD: ${DB_PASSWORD:-ecomerce_secret}
     ports:
       - "3306:3306"
     volumes:
