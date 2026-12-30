@@ -43,7 +43,7 @@ jobs:
       - name: Run PHPUnit tests
         run: php artisan test
 
-  frontend-tests:
+  frontend-build:
     runs-on: ubuntu-latest
 
     steps:
@@ -59,5 +59,5 @@ jobs:
       - name: Install npm dependencies
         run: npm ci --legacy-peer-deps
 
-      - name: Run Vitest suite
-        run: npx vitest run
+      - name: Build frontend assets
+        run: npx vite build

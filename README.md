@@ -29,9 +29,9 @@ flowchart LR
 
 ### Engineering Highlights
 
-- **Full-Stack Testing:** Backend feature/unit tests with **PHPUnit** (SQLite in-memory) and frontend component tests with **Vitest + React Testing Library**.
+- **Automated Backend Testing:** Feature & unit tests with **PHPUnit** (SQLite in-memory), including authentication, profile, and admin catalog pagination tests.
 - **Reusable UI Architecture:** Refactored admin data tables, sortable headers, action cells, and formatters documented in [`docs/REFACTORING_SUMMARY.md`](docs/REFACTORING_SUMMARY.md).
-- **Automated CI:** GitHub Actions runs both PHPUnit and Vitest suites on every push and pull request.
+- **Automated CI:** GitHub Actions runs both the **PHPUnit test suite** and the **Vite production build** on every push and pull request.
 - **Additional Docs:** [`docs/TESTING.md`](docs/TESTING.md) · [`docs/REFACTORING_SUMMARY.md`](docs/REFACTORING_SUMMARY.md)
 
 ---
@@ -61,14 +61,14 @@ php artisan serve
 npm run dev
 ```
 
-### 4. Run Tests
+### 4. Tests & Build
 
 ```bash
 # Backend (PHPUnit)
 php artisan test
 
-# Frontend (Vitest)
-npx vitest run
+# Frontend production build (Vite)
+npx vite build
 ```
 
 ---
